@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Compass - AI Career Mapping</title>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body>
+    <div id="root"></div>
+    
+    <script type="text/babel">
+        const { useState } = React;
+        const { Compass, ArrowRight, ArrowLeft, CheckCircle, Briefcase, Target, TrendingUp, BookOpen } = lucide;
+
+        function CareerCompass() {
+          const [step, setStep] = useState(0);
+          const [loading, setLoading] = useState(false);
+          const [results, setResults] = useState(null);
+          
+          const [profile, setProfile] = useState({
+            education: '',
+            stream: '',
+            likedSubjects: [],
+            dislikedSubjects: []
+          });
+          
+          const [interests, setInterests] = useState([]);
+          
+          const [skills, setSkills] = useState({
+            logical: 3,
+            creativity: 3,
+            communication: 3,
+            analytical: 3,
+            execution: 3,
+            leadership: 3,
+            learning: 3
+          });
+          
+          const [workPrefs, setWorkPrefs] = useState({
+            orgType: [],
+            environment: '',
+            routine: '',
+            risk: ''
+          });
+
+          const educationLevels = ['12th Grade', 'Diploma', 'Undergraduate', 'Graduate', 'Postgraduate'];
+          const streams = ['Science', 'Commerce', 'Arts/Humanities', 'Engineering', 'Medical', 'Management', 'Other'];
+          const subjects = ['Mathematics', 'Physics', 'Chemistry', 'Biology', 'Computer Science', 'Economics', 'Accounting', 'History', 'Literature', 'Psychology', 'Statistics', 'Marketing', 'Finance'];
+          
+          const interestOptions = ['Technology', 'Problem Solving', 'Teaching', 'Design', 'Communication', 'Data & Numbers', 'Business & Sales', 'Research', 'People Management', 'Hands-on Work'];
+          
+          const skillLabels = {
+            logical: 'Logical Thinking',
+            creativity: 'Creativity',
+            communication: 'Communication',
+            analytical: 'Analytical Ability',
+            execution: 'Execution Speed',
+            leadership: 'Leadership Tendency',
+            learning: 'Learning Speed'
+          };
+
+          const toggleInterest = (interest) => {
+            if (interests.includes(interest)) {
+              setInterests(interests.filter(i => i !== interest));
+            } else {
+              setInterests([...interests, interest]);
+            }
+          };
+
+          const toggleSubject = (subject, type) => {
+            const key = type === 'liked' ? 'likedSubjects' : 'dislikedSubjects';
+            const current = profile[key];
+            
+            if (current.includes(subject)) {
+              setProfile({ ...profile, [key]: current.filter(s => s !== subject) });
+            } else {
+              setProfile({ ...profile, [key]: [...current, subject] });
+            }
+          };
+
+          const toggleWorkPref = (value, key) => {
+            if (key === 'orgType') {
+              const current = workPrefs.orgType;
+              if (current.includes(value)) {
+                setWorkPrefs({ ...workPrefs, orgType: current.filter(v => v !== value) });
+              } else {
+                setWorkPrefs({ ...workPrefs, orgType: [...current, value] });
+              }
+            } else {
+              setWorkPrefs({ ...workPrefs, [key]: value });
+            }
+          };
+
+          const canProceed = () => {
+            switch(step) {
+              case 1:
+                return profile.education && profile.stream && profile.likedSubjects.length > 0;
+              case 2:
+                return interests.length >= 5 && interests.length <= 7;
+              case 3:
+                return true;
+              case 4:
+                return workPrefs.orgType.length > 0 && workPrefs.environment && workPrefs.routine && workPrefs.risk;
+              default:
+                return true;
+            }
+          };
+
+          const generateCareerMap = async () => {
+            setLoading(true);
+            
+            const prompt = `You are a career counselor for Indian college students. Based on the following student profile, provide
