@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manager-Ready Transformation Plan — Oppiliappan Kasinathan</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ── Reset & base ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    font-size: 10pt;
+    color: #222;
+    background: #fff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* ── Variables ── */
+  :root {
+    --navy:  #1B4B8A;
+    --gold:  #F5A623;
+    --white: #FFFFFF;
+    --gray:  #F8F9FC;
+    --text:  #333333;
+    --light: #F0F4FA;
+  }
+
+  /* ── Page wrapper ── */
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    background: #fff;
+    position: relative;
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+  }
+  .page:last-of-type { page-break-after: avoid; }
+
+  /* ── Header bar (every page) ── */
+  .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18mm 16mm 0 16mm;
+  }
+  .page-header .brand-name {
+    font-size: 9pt;
+    font-weight: 600;
+    color: var(--navy);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .page-header .logo {
+    height: 36px;
+    width: auto;
+  }
+
+  /* ── Gold divider ── */
+  .gold-line {
+    height: 2px;
+    background: var(--gold);
+    margin: 6mm 16mm 0 16mm;
+    border-radius: 1px;
+  }
+  .gold-line-thin {
+    height: 1.5px;
+    background: var(--gold);
+    border-radius: 1px;
+  }
+
+  /* ── Footer (every page) ── */
+  .page-footer {
+    margin-top: auto;
+    padding: 0 16mm 8mm 16mm;
+  }
+  .footer-inner {
+    padding-top: 5mm;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-logo { height: 22px; width: auto; }
+  .footer-tagline {
+    font-size: 8pt;
+    font-weight: 600;
+    color: var(--navy);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .footer-page {
+    font-size: 8pt;
+    color: #888;
+    font-weight: 500;
+  }
+
+  /* ── Content area ── */
+  .content {
+    padding: 8mm 16mm;
+    flex: 1;
+  }
+
+  /* ── Section headings ── */
+  .section-title {
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 5mm;
+    letter-spacing: -0.02em;
+  }
+  .section-subtitle {
+    font-size: 9pt;
+    color: #666;
+    margin-bottom: 6mm;
+    line-height: 1.6;
+  }
+
+  /* ── Cards ── */
+  .card {
+    background: #fff;
+    border: 1px solid #E8ECF4;
+    border-left: 4px solid var(--gold);
+    border-radius: 6px;
+    padding: 5mm 6mm;
+    margin-bottom: 4mm;
+  }
+
+  /* ── 3-goal grid ── */
+  .goals-grid {
+    display: flex;
+    gap: 4mm;
+    margin-bottom: 4mm;
+  }
+  .goal-card {
+    flex: 1;
+    background: #fff;
+    border: 1px solid #E8ECF4;
+    border-left: 4px solid var(--gold);
+    border-radius: 6px;
+    padding: 5mm;
+  }
+  .goal-number {
+    font-size: 22pt;
+    font-weight: 800;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 2mm;
+  }
+  .goal-title {
+    font-size: 9.5pt;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 2mm;
+  }
+  .goal-body {
+    font-size: 8.5pt;
+    color: var(--text);
+    line-height: 1.55;
+  }
+
+  /* ── Strength 2x2 grid ── */
+  .strength-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4mm;
+    margin-bottom: 6mm;
+  }
+  .strength-card {
+    background: var(--navy);
+    border-radius: 8px;
+    padding: 5mm 6mm;
+    color: #fff;
+    border-top: 3px solid var(--gold);
+  }
+  .strength-num {
+    font-size: 18pt;
+    font-weight: 800;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 2mm;
+  }
+  .strength-title {
+    font-size: 9.5pt;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 2mm;
+  }
+  .strength-body {
+    font-size: 8pt;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.5;
+  }
+
+  /* ── Role pills ── */
+  .roles-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3mm;
+    margin-bottom: 4mm;
+  }
+  .role-pill {
+    border: 2px solid var(--gold);
+    border-radius: 50px;
+    padding: 2.5mm 5mm;
+    text-align: center;
+    font-size: 8.5pt;
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .roles-note {
+    font-size: 8pt;
+    color: #555;
+    font-style: italic;
+    text-align: center;
+    margin-top: 2mm;
+  }
+
+  /* ── Phase blocks ── */
+  .phase-block {
+    background: var(--gray);
+    border: 1px solid #E4EAF5;
+    border-radius: 8px;
+    padding: 5mm 6mm;
+    margin-bottom: 4mm;
+  }
+  .phase-header {
+    margin-bottom: 3mm;
+  }
+  .phase-label {
+    font-size: 8.5pt;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 1mm;
+  }
+  .phase-title {
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .phase-list {
+    list-style: none;
+    margin: 0 0 3mm 0;
+    padding: 0;
+  }
+  .phase-list li {
+    font-size: 8.5pt;
+    color: var(--text);
+    line-height: 1.55;
+    padding-left: 4mm;
+    position: relative;
+    margin-bottom: 1.5mm;
+  }
+  .phase-list li::before {
+    content: '–';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .deliverable {
+    font-size: 8.5pt;
+    font-weight: 600;
+    color: #2E7D32;
+    padding: 2mm 4mm;
+    background: #E8F5E9;
+    border-left: 3px solid #43A047;
+    border-radius: 4px;
+  }
+  .deliverable-label {
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 7.5pt;
+    letter-spacing: 0.05em;
+    margin-right: 2mm;
+  }
+
+  /* ── LinkedIn comparison ── */
+  .linkedin-grid {
+    display: flex;
+    gap: 4mm;
+    margin-bottom: 6mm;
+  }
+  .linkedin-card {
+    flex: 1;
+    border-radius: 8px;
+    padding: 5mm;
+  }
+  .linkedin-wrong {
+    background: #FFF5F5;
+    border-left: 4px solid #E53935;
+  }
+  .linkedin-right {
+    background: #F1FDF4;
+    border-left: 4px solid #43A047;
+  }
+  .linkedin-label {
+    font-size: 8pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 2mm;
+  }
+  .linkedin-wrong .linkedin-label { color: #C62828; }
+  .linkedin-right .linkedin-label { color: #2E7D32; }
+  .linkedin-text {
+    font-size: 9pt;
+    line-height: 1.5;
+    color: var(--text);
+  }
+
+  /* ── Investment box ── */
+  .investment-box {
+    border: 2px solid var(--gold);
+    border-radius: 10px;
+    padding: 7mm 8mm;
+    text-align: center;
+    margin-bottom: 5mm;
+  }
+  .investment-price {
+    font-size: 28pt;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1;
+    margin-bottom: 1mm;
+  }
+  .investment-desc {
+    font-size: 9pt;
+    color: #666;
+    margin-bottom: 5mm;
+  }
+  .investment-divider {
+    height: 1px;
+    background: #E8ECF4;
+    margin: 4mm 0;
+  }
+  .investment-list {
+    list-style: none;
+    text-align: left;
+    margin: 0 auto;
+    max-width: 140mm;
+    padding: 0;
+  }
+  .investment-list li {
+    font-size: 8.5pt;
+    color: var(--text);
+    line-height: 1.6;
+    padding-left: 5mm;
+    position: relative;
+    margin-bottom: 1mm;
+  }
+  .investment-list li::before {
+    content: '·';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-weight: 900;
+    font-size: 12pt;
+    line-height: 1.1;
+  }
+  .cta-line {
+    font-size: 10pt;
+    font-weight: 700;
+    color: var(--navy);
+    text-align: center;
+    margin-top: 5mm;
+    padding-top: 4mm;
+    border-top: 1.5px solid #E8ECF4;
+    letter-spacing: -0.01em;
+  }
+
+  /* ── Cover-specific ── */
+  .cover-space { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .cover-main-heading {
+    font-size: 26pt;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    margin-bottom: 4mm;
+  }
+  .cover-subheading {
+    font-size: 12pt;
+    font-weight: 400;
+    color: #444;
+    margin-bottom: 3mm;
+  }
+  .cover-tagline {
+    display: inline-block;
+    font-size: 10pt;
+    font-weight: 600;
+    color: var(--navy);
+    background: #EEF3FB;
+    padding: 2mm 5mm;
+    border-radius: 4px;
+    border-left: 3px solid var(--gold);
+    margin-bottom: 12mm;
+  }
+  .cover-quote-wrap {
+    border-left: 3px solid var(--gold);
+    padding-left: 6mm;
+    margin-bottom: 12mm;
+  }
+  .cover-quote {
+    font-size: 14pt;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--navy);
+    line-height: 1.45;
+  }
+  .cover-bottom {
+    font-size: 9pt;
+    color: #555;
+    line-height: 1.8;
+  }
+  .cover-bottom strong {
+    color: var(--navy);
+    font-weight: 600;
+  }
+
+  /* ── Paragraph text ── */
+  .para {
+    font-size: 9pt;
+    color: var(--text);
+    line-height: 1.7;
+    margin-bottom: 5mm;
+  }
+
+  /* ── Spacer ── */
+  .spacer { margin-bottom: 5mm; }
+  .spacer-sm { margin-bottom: 3mm; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE 1 — COVER
+══════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span class="brand-name">Linkskill Academy</span>
+    <img src="Logo1.png" alt="Linkskill Academy" class="logo">
+  </div>
+  <div class="gold-line"></div>
+
+  <div class="content" style="display:flex; flex-direction:column; flex:1; justify-content:space-between;">
+
+    <div style="margin-top: 20mm;">
+      <div class="cover-main-heading">
+        Your Manager-Ready<br>Transformation Plan
+      </div>
+      <div class="cover-subheading">Prepared exclusively for <strong style="color:var(--navy);">Oppiliappan Kasinathan</strong></div>
+      <div class="cover-tagline">Supply Chain Professional &rarr; Analytics Manager</div>
+
+      <div class="cover-quote-wrap">
+        <div class="cover-quote">"You are not starting over.<br>You are levelling up."</div>
+      </div>
+    </div>
+
+    <div style="padding-bottom: 10mm;">
+      <div class="gold-line-thin" style="margin-bottom: 5mm;"></div>
+      <div class="cover-bottom">
+        <strong>Prepared by:</strong> Sreemathy Sampath &nbsp;|&nbsp; <strong>Linkskill Academy</strong><br>
+        <span style="font-style:italic; font-weight:600; color:var(--gold); font-size:10pt; letter-spacing:0.04em;">Proof Over Paperwork</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="page-footer">
+    <div class="gold-line-thin"></div>
+    <div class="footer-inner">
+      <img src="Logo1.png" alt="Linkskill Academy" class="footer-logo">
+      <span class="footer-tagline">Proof Over Paperwork</span>
+      <span class="footer-page">01</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════
+     PAGE 2 — ALREADY AHEAD + 3 GOALS
+══════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span class="brand-name">Manager-Ready Transformation Plan</span>
+    <img src="Logo1.png" alt="Linkskill Academy" class="logo">
+  </div>
+  <div class="gold-line"></div>
+
+  <div class="content">
+
+    <div class="section-title" style="margin-top:5mm;">You Are Already Ahead</div>
+    <div class="para">
+      Based on our conversation, I want you to see yourself clearly. You have years of real supply chain experience,
+      an 18-month AI/ML/Data Science course almost complete, hands-on projects in SQL and hypothesis testing,
+      and the self-awareness to know exactly what needs work. That combination is rare. This program is not about
+      starting over — it is about packaging everything you already have and positioning it for the manager role
+      you deserve.
+    </div>
+
+    <div class="section-title">What You Want — Heard Clearly</div>
+    <div class="section-subtitle">Three goals we are building toward together over 12 weeks.</div>
+
+    <div class="goals-grid">
+
+      <div class="goal-card">
+        <div class="goal-number">01</div>
+        <div class="goal-title">Project-Led Technical Growth</div>
+        <div class="goal-body">
+          You self-study SQL, Python/Colab and n8n. I guide exactly what projects to build,
+          which datasets to use, and how to frame every output for maximum employer impact.
+        </div>
+      </div>
+
+      <div class="goal-card">
+        <div class="goal-number">02</div>
+        <div class="goal-title">Automation Side Hustle</div>
+        <div class="goal-body">
+          We design your side hustle together — niche selection, automation workflow build,
+          offer creation, and strategy to approach your first paying client.
+        </div>
+      </div>
+
+      <div class="goal-card">
+        <div class="goal-number">03</div>
+        <div class="goal-title">Communication &amp; Executive Storytelling</div>
+        <div class="goal-body">
+          You will learn to present data insights to top management with clarity, confidence,
+          and executive presence — not just reports, but decisions.
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="page-footer">
+    <div class="gold-line-thin"></div>
+    <div class="footer-inner">
+      <img src="Logo1.png" alt="Linkskill Academy" class="footer-logo">
+      <span class="footer-tagline">Proof Over Paperwork</span>
+      <span class="footer-page">02</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════
+     PAGE 3 — STRENGTHS + TARGET ROLES
+══════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span class="brand-name">Manager-Ready Transformation Plan</span>
+    <img src="Logo1.png" alt="Linkskill Academy" class="logo">
+  </div>
+  <div class="gold-line"></div>
+
+  <div class="content">
+
+    <div class="section-title" style="margin-top:5mm;">Your Unfair Advantages</div>
+    <div class="section-subtitle">What you already bring — and why it matters more than you think.</div>
+
+    <div class="strength-grid">
+
+      <div class="strength-card">
+        <div class="strength-num">1</div>
+        <div class="strength-title">Domain Authority</div>
+        <div class="strength-body">
+          Your SCM experience is not background. It is the qualification. Most data science
+          candidates have zero business context. You have years of it.
+        </div>
+      </div>
+
+      <div class="strength-card">
+        <div class="strength-num">2</div>
+        <div class="strength-title">Real Project Work</div>
+        <div class="strength-body">
+          SQL and hypothesis testing projects already done. We polish, reframe, and present
+          them powerfully.
+        </div>
+      </div>
+
+      <div class="strength-card">
+        <div class="strength-num">3</div>
+        <div class="strength-title">Self-Aware &amp; Coachable</div>
+        <div class="strength-body">
+          You already identified the gap. That puts you ahead of 80% of candidates who
+          discover this only after failed interviews.
+        </div>
+      </div>
+
+      <div class="strength-card">
+        <div class="strength-num">4</div>
+        <div class="strength-title">Manager Mindset</div>
+        <div class="strength-body">
+          You want to lead, not just code. That is the right ambition for your experience
+          level and it pays significantly more.
+        </div>
+      </div>
+
+    </div>
+
+    <div class="section-title">Roles Built Exactly For You</div>
+    <div class="section-subtitle">Target titles aligned to your unique SCM + analytics profile.</div>
+
+    <div class="roles-grid">
+      <div class="role-pill">Supply Chain Analytics Manager</div>
+      <div class="role-pill">Demand Planning Manager</div>
+      <div class="role-pill">Operations Analytics Manager</div>
+      <div class="role-pill">SCM Business Intelligence Lead</div>
+      <div class="role-pill">Digital Transformation Manager — SCM</div>
+      <div class="role-pill">Operations Excellence Manager</div>
+    </div>
+
+    <div class="roles-note">
+      Dubai market salary range: AED 120,000 – AED 300,000+ per year for experienced profiles in these roles.
+    </div>
+
+  </div>
+
+  <div class="page-footer">
+    <div class="gold-line-thin"></div>
+    <div class="footer-inner">
+      <img src="Logo1.png" alt="Linkskill Academy" class="footer-logo">
+      <span class="footer-tagline">Proof Over Paperwork</span>
+      <span class="footer-page">03</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════
+     PAGE 4 — 12-WEEK ROADMAP
+══════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span class="brand-name">Manager-Ready Transformation Plan</span>
+    <img src="Logo1.png" alt="Linkskill Academy" class="logo">
+  </div>
+  <div class="gold-line"></div>
+
+  <div class="content">
+
+    <div class="section-title" style="margin-top:5mm;">Your 12-Week Coaching Roadmap</div>
+    <div class="section-subtitle">
+      2 live sessions per week &nbsp;|&nbsp; 24 sessions total &nbsp;|&nbsp; WhatsApp support throughout
+    </div>
+
+    <!-- Phase 1 -->
+    <div class="phase-block">
+      <div class="phase-header">
+        <div class="phase-label">Phase 1 &nbsp;·&nbsp; Weeks 1–4</div>
+        <div class="phase-title">Build Your Proof</div>
+      </div>
+      <ul class="phase-list">
+        <li>I assign SQL projects using real supply chain datasets — you build, I review and help you frame the business impact</li>
+        <li>Spreadsheet dashboard project: inventory or demand planning scenario</li>
+        <li>Python/Colab project direction: one applied SCM problem (forecasting or segmentation)</li>
+        <li>n8n automation project: one workflow that solves a real business repetitive task</li>
+      </ul>
+      <div class="deliverable">
+        <span class="deliverable-label">Deliverable:</span>
+        3 portfolio-ready projects with business impact narratives — GitHub ready
+      </div>
+    </div>
+
+    <!-- Phase 2 -->
+    <div class="phase-block">
+      <div class="phase-header">
+        <div class="phase-label">Phase 2 &nbsp;·&nbsp; Weeks 5–8</div>
+        <div class="phase-title">Build Your Side Hustle</div>
+      </div>
+      <ul class="phase-list">
+        <li>Identify your automation niche together: logistics, trading, HR, or finance teams</li>
+        <li>Design 2 automation workflows clients will pay for</li>
+        <li>Build your offer: workflow demo + before/after impact + one-pager pitch</li>
+        <li>Strategy session: how to approach your first 3 clients</li>
+      </ul>
+      <div class="deliverable">
+        <span class="deliverable-label">Deliverable:</span>
+        1 live automation offer with pitch document — ready to sell
+      </div>
+    </div>
+
+    <!-- Phase 3 -->
+    <div class="phase-block">
+      <div class="phase-header">
+        <div class="phase-label">Phase 3 &nbsp;·&nbsp; Weeks 9–12</div>
+        <div class="phase-title">Communication &amp; Career Launch</div>
+      </div>
+      <ul class="phase-list">
+        <li>Resume rebuilt from scratch — ATS optimised, manager-level narrative, SCM + analytics framing</li>
+        <li>LinkedIn transformation — headline, summary, featured section, and positioning strategy</li>
+        <li>BLUF communication method: present insights like a manager, not an analyst</li>
+        <li>Mock interviews — SCM analytics manager specific questions, recorded and reviewed</li>
+        <li>Salary negotiation language for Dubai market</li>
+      </ul>
+      <div class="deliverable">
+        <span class="deliverable-label">Deliverable:</span>
+        Manager-ready resume + LinkedIn + 2 mock interview sessions completed
+      </div>
+    </div>
+
+  </div>
+
+  <div class="page-footer">
+    <div class="gold-line-thin"></div>
+    <div class="footer-inner">
+      <img src="Logo1.png" alt="Linkskill Academy" class="footer-logo">
+      <span class="footer-tagline">Proof Over Paperwork</span>
+      <span class="footer-page">04</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════
+     PAGE 5 — LINKEDIN + INVESTMENT + CTA
+══════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="page-header">
+    <span class="brand-name">Manager-Ready Transformation Plan</span>
+    <img src="Logo1.png" alt="Linkskill Academy" class="logo">
+  </div>
+  <div class="gold-line"></div>
+
+  <div class="content">
+
+    <div class="section-title" style="margin-top:5mm;">Your New LinkedIn Identity</div>
+    <div class="section-subtitle">The difference positioning makes — before and after this program.</div>
+
+    <div class="linkedin-grid">
+      <div class="linkedin-card linkedin-wrong">
+        <div class="linkedin-label">Today</div>
+        <div class="linkedin-text">
+          Supply Chain Professional | Completed Data Science Course
+        </div>
+      </div>
+      <div class="linkedin-card linkedin-right">
+        <div class="linkedin-label">After This Program</div>
+        <div class="linkedin-text">
+          Supply Chain Professional | Data Science &amp; Analytics |
+          SQL · Python · ML | Demand Forecasting &amp; Operations Analytics Manager
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">Your Investment</div>
+
+    <div class="investment-box">
+
+      <div class="investment-price">&#8377;30,000</div>
+      <div class="investment-desc">12-Week 1:1 Manager-Ready Coaching Program</div>
+      <div class="investment-divider"></div>
+
+      <ul class="investment-list">
+        <li>24 live coaching sessions — twice a week, 60 minutes each</li>
+        <li>Project direction — exact projects to build, datasets to use, framing guidance</li>
+        <li>Resume rebuild — ATS optimised, manager-level narrative (value &#8377;8,000)</li>
+        <li>LinkedIn transformation — headline, summary, full positioning overhaul</li>
+        <li>Side hustle strategy — niche, offer design, first client approach</li>
+        <li>Communication coaching — data storytelling and executive presence</li>
+        <li>Interview prep — SCM analytics manager mock sessions</li>
+        <li>WhatsApp support throughout for direction and feedback</li>
+      </ul>
+
+      <div class="cta-line">Reply to this message and we begin this week.</div>
+
+    </div>
+
+  </div>
+
+  <div class="page-footer">
+    <div class="gold-line-thin"></div>
+    <div class="footer-inner">
+      <img src="Logo1.png" alt="Linkskill Academy" class="footer-logo">
+      <span class="footer-tagline">Proof Over Paperwork</span>
+      <span class="footer-page">05</span>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
